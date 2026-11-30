@@ -16,7 +16,7 @@ metadata:
     appstudio.openshift.io/application: automation
     appstudio.openshift.io/component: pull-request-pipelines-odh-fms-guardrails-orchestrator
     pipelines.appstudio.openshift.io/type: build
-  name: odh-fms-guardrails-orchestrator-on-pull-request-57124
+  name: odh-fms-guardrails-orchestrator-on-pull-request-{{pull_request_number}}
   namespace: rhoai-tenant
 spec:
   params:

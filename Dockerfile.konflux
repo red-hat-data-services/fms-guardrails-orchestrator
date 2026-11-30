@@ -1,4 +1,5 @@
-ARG UBI_MINIMAL_BASE_IMAGE=registry.redhat.io/ubi9/ubi-minimal-pqc@sha256:fac0bde5012de6a8475bb5dc18db968cdc90b12d9dc2ffaddb4a4975d0b8a04f
+# UBI 10 — RHEL 10 has PQC crypto by default (no ubi-minimal-pqc / crypto-policies step).
+ARG UBI_MINIMAL_BASE_IMAGE=registry.access.redhat.com/ubi10/ubi-minimal@sha256:f0c7b9ae9914fcf183e7c36fc46864903c2d2caf3af327421913ae54b3d29e94
 ARG CONFIG_FILE=config/config.yaml
 
 ## Rust builder ################################################################
@@ -10,7 +11,7 @@ RUN microdnf install --disableplugin=subscription-manager -y \
         rust \
         cargo \
         gcc \
-        g++ \
+        gcc-c++ \
         cmake \
         ca-certificates \
         openssl-devel && \
