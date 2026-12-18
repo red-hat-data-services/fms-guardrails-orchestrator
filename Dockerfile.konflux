@@ -3,7 +3,7 @@ ARG CONFIG_FILE=config/config.yaml
 ARG TARGETARCH
 
 ## Rust builder ################################################################
-FROM registry.redhat.io/ubi9/ubi-minimal-pqc:9.9@sha256:26454815ccdf6b0afb8d456e9cc5ff24c07fa6bb5e928459d75b551a5015e2f3 AS rust-builder
+FROM registry.redhat.io/ubi9/ubi-minimal-pqc:9.9@sha256:0b6361b44b6bd1f700c0d901eac64b3d3de01cd75c3394028745c65efb351685 AS rust-builder
 ARG PROTOC_VERSION
 ARG TARGETARCH
 
@@ -78,7 +78,7 @@ RUN cargo test
 
 ## Release Image ################################################################
 
-FROM registry.redhat.io/ubi9/ubi-minimal-pqc:9.9@sha256:26454815ccdf6b0afb8d456e9cc5ff24c07fa6bb5e928459d75b551a5015e2f3 AS fms-guardrails-orchestr8-release
+FROM registry.redhat.io/ubi9/ubi-minimal-pqc:9.9@sha256:0b6361b44b6bd1f700c0d901eac64b3d3de01cd75c3394028745c65efb351685 AS fms-guardrails-orchestr8-release
 ARG CONFIG_FILE=config/config.yaml
 ARG TARGETARCH
 
